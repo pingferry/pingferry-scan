@@ -1,0 +1,35 @@
+{
+  "about": "Hand-kept scan rules for sender types that are not one brand. Merged with catalogue/devices.json into the scan's rules by `go run ./cmd/catalogue scan-rules`. status: copier = copier/scanner (not pingferry's focus), app = software or a script the customer controls.",
+  "entries": [
+    {
+      "id": "copier",
+      "brand": "Copier or scanner",
+      "product": "multifunction device, scan to email",
+      "category": "copiers",
+      "status": "copier",
+      "senders": ["scan", "scanner", "scans", "scantoemail", "copier", "printer", "mfp", "mfd", "drucker", "kopierer", "scanner1", "scanner2"],
+      "subjects": [
+        {"pattern": "Scan from", "confidence": "typical"},
+        {"pattern": "Scanned from", "confidence": "typical"},
+        {"pattern": "Scanned image", "confidence": "typical"},
+        {"pattern": "Scan to Email", "confidence": "typical"},
+        {"pattern": "Scan Data", "confidence": "typical"},
+        {"pattern": "Message from KM_", "confidence": "typical"}
+      ]
+    },
+    {
+      "id": "app-or-script",
+      "brand": "App or script",
+      "product": "business software, scheduled job or script",
+      "category": "software",
+      "status": "app",
+      "senders": ["noreply", "donotreply", "report", "reports", "reporting", "script", "scripts", "svc", "service", "erp", "crm", "notifications", "notification", "notify", "automation", "scheduler", "powershell", "sql", "sqlserver", "jobs"],
+      "subjects": [
+        {"pattern": "Daily report", "confidence": "typical"},
+        {"pattern": "Weekly report", "confidence": "typical"},
+        {"pattern": "SQL Server Job", "confidence": "typical"},
+        {"pattern": "Task Scheduler", "confidence": "typical"}
+      ]
+    }
+  ]
+}

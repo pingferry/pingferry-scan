@@ -1,0 +1,11 @@
+The fonts in this folder are used under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org/open-font-license-official-text/).
+
+outfit-latin.woff2               Outfit, Copyright 2021 The Outfit Project Authors
+                                 (https://github.com/Outfitio/Outfit-Fonts)
+ibm-plex-mono-400-latin.woff2    IBM Plex Mono, Copyright 2017 IBM Corp.
+                                 (https://github.com/IBM/plex)
+
+Both files are the Latin subsets served by Google Fonts, unmodified.
+The pingferry logo embedded in the report (from brand/logo/) is not covered
+by the MIT license of the scan code and may only be used to refer to pingferry.

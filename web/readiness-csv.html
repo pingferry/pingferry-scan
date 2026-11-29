@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Nothing on this page may talk to a server: the CSV stays on your computer.
+     connect-src 'none' makes the browser block any upload, even by mistake. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>SMTP readiness check · pingferry</title>
+<meta name="description" content="Check which senders in your Microsoft 365 tenant stop working when Basic SMTP AUTH is switched off. Runs in your browser; the file is never uploaded.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<nav><div class="in"><a href="https://pingferry.com/"><img class="logo-light" src="pingferry-logo.svg" alt="pingferry"><img class="logo-dark" src="pingferry-logo-dark.svg" alt="pingferry"></a></div></nav>
+<main class="in">
+<section class="first">
+<h1>Which of your devices stop sending mail at the end of December 2026?</h1>
+<p class="lead">Microsoft switches off sending with a username and password (Basic SMTP AUTH) by default at the end of December 2026. Export one report from Exchange, drop it here, and see which devices are affected.</p>
+
+<div class="steps">
+  <div class="step"><h3>1. Export the report</h3>
+    <ol><li>Open <a href="https://admin.exchange.microsoft.com/#/reports/mailflowreportsmain" rel="noopener noreferrer" target="_blank">Mail flow reports in the Exchange admin center</a>.</li><li>Click SMTP AUTH clients report.</li><li>Set the date range to the last 90 days and click Export.</li></ol></div>
+  <div class="step"><h3>2. Drop the CSV here</h3>
+    <div class="drop" id="drop">
+      <label class="btn" for="file">Choose the CSV file</label>
+      <input type="file" id="file" accept=".csv,text/csv">
+      <div class="row"><span>or drag it here</span></div>
+    </div>
+  </div>
+</div>
+<p class="trust">Your file is not uploaded. This page reads it in your browser, and its security policy blocks every network request.</p>
+<p class="err" id="err" role="alert"></p>
+</section>
+
+<div id="result" hidden>
+  <section><h2 id="headline"></h2>
+    <p>These devices and apps still send with a username and password. If nothing changes, their mails stop arriving.</p></section>
+  <section id="pfSec"><h2 id="pfHead"></h2>
+    <p>No firmware update or hardware replacement needed: point each device's SMTP settings to pingferry, and pingferry delivers through your own Microsoft 365 (zero DNS/SPF changes, least-privilege RBAC, silence alerts).</p>
+    <div class="tw"><table><thead><tr><th>Device</th><th class="num">Mails in report</th></tr></thead><tbody id="pfRows"></tbody></table></div></section>
+  <section id="otherSec"><h2 id="otherHead"></h2>
+    <p>These can switch to Microsoft's modern authentication (OAuth 2.0) after an update or a settings change.</p>
+    <div class="tw"><table><thead><tr><th>Device</th><th class="num">Mails in report</th><th>What it takes</th></tr></thead><tbody id="otherRows"></tbody></table></div></section>
+  <div class="cta" id="trial">
+    <h2>Try pingferry free for 14 days</h2>
+    <p>Run a 14-day trial on your tenant and see your devices deliver through Microsoft 365. No card needed. MSPs can audit client tenants with the same scan.</p>
+    <a class="btn" id="trialLink" href="https://pingferry.com/pilot/">Start 14-day trial</a>
+    <p class="fine">Opens the trial sign-up page with the device list above, without addresses. Nothing reaches us until you sign up there.</p>
+  </div>
+  <div class="notes">
+    <p id="silent" hidden></p>
+    <p>The CSV has only sender names and counts, so device names are worked out from the name. For more detail, run the <a href="https://github.com/pingferry/pingferry-scan">pingferry scan script</a> in your own PowerShell session. <button class="linkbtn" id="dl" type="button">Download the list as pingferry-plan.json</button></p>
+  </div>
+</div>
+
+<footer>pingferry readiness check · rules from the pingferry device catalogue · open source (MIT)<br>pingferry is independent. Microsoft and device brand names belong to their owners.</footer>
+</main>
+<script src="rules.js"></script>
+<script src="scan.js"></script>
+<script src="csv-page.js"></script>
+</body>
+</html>

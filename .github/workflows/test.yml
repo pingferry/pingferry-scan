@@ -1,0 +1,25 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The script and the browser page share test cases.
+      # pwsh and node come with the ubuntu-latest runner.
+      - name: Script tests (PowerShell, includes the read-only check)
+        run: pwsh -NoProfile -File tests/run.ps1
+
+      - name: Browser code tests
+        run: node --test tests/scan.test.mjs
+
+      - name: SHA-256 of the script
+        run: sha256sum Invoke-PingferryScan.ps1

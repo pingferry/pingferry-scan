@@ -1,0 +1,5 @@
+pingferry-readiness*.html
+pingferry-plan*.json
+*-raw.json
+!tests/fixtures/acme-raw.json
+.DS_Store

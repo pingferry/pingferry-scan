@@ -1,0 +1,263 @@
+{
+  "about": "Shared test cases: the PowerShell script (run.ps1) and the browser code (scan.test.mjs) must give the same answer for each case.",
+  "cases": [
+    {
+      "name": "APC self-test subjects",
+      "address": "ups-dc@acme.com",
+      "subjects": [
+        {
+          "pattern": "UPS: Passed a self-test",
+          "count": 30
+        }
+      ],
+      "auth": "basic",
+      "messages": 30,
+      "perDay": 1,
+      "scope": "internal",
+      "staticIp": "no",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": "apc-nmc",
+        "status": "basic-only",
+        "confidence": "medium",
+        "route": "pingferry",
+        "identify": false
+      }
+    },
+    {
+      "name": "ups@ alone fits several brands",
+      "address": "ups@acme.com",
+      "subjects": [],
+      "auth": "basic",
+      "messages": 33,
+      "perDay": 1.1,
+      "scope": "unknown",
+      "staticIp": "unknown",
+      "allowed": true,
+      "usage": false,
+      "expect": {
+        "id": null,
+        "category": "ups",
+        "status": "no-info",
+        "confidence": "low",
+        "route": "pingferry",
+        "alternative": "connector",
+        "identify": true
+      }
+    },
+    {
+      "name": "fixed IP: pingferry first, connector as the free alternative",
+      "address": "ups@acme.com",
+      "subjects": [
+        {
+          "pattern": "UPS: On battery power",
+          "count": 4
+        }
+      ],
+      "auth": "basic",
+      "messages": 4,
+      "perDay": 0.2,
+      "scope": "internal",
+      "staticIp": "likely",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": "apc-nmc",
+        "route": "pingferry",
+        "alternative": "connector"
+      }
+    },
+    {
+      "name": "Veeam can do OAuth",
+      "address": "veeam@acme.com",
+      "subjects": [],
+      "auth": "basic",
+      "messages": 90,
+      "perDay": 3,
+      "scope": "internal",
+      "staticIp": "likely",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": "veeam-vbr",
+        "status": "oauth",
+        "route": "update"
+      }
+    },
+    {
+      "name": "already OAuth",
+      "address": "veeam@acme.com",
+      "subjects": [],
+      "auth": "oauth",
+      "messages": 90,
+      "perDay": 3,
+      "scope": "internal",
+      "staticIp": "likely",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "route": "ok-oauth"
+      }
+    },
+    {
+      "name": "copier",
+      "address": "scanner@acme.com",
+      "subjects": [
+        {
+          "pattern": "Scan from KM_C### ##-##-####",
+          "count": 40
+        }
+      ],
+      "auth": "basic",
+      "messages": 40,
+      "perDay": 4,
+      "scope": "internal",
+      "staticIp": "likely",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": "copier",
+        "status": "copier",
+        "route": "not-focus"
+      }
+    },
+    {
+      "name": "silent but allowed",
+      "address": "oldfax@acme.com",
+      "subjects": [],
+      "auth": "unknown",
+      "messages": 0,
+      "perDay": 0,
+      "scope": "unknown",
+      "staticIp": "unknown",
+      "allowed": true,
+      "usage": false,
+      "expect": {
+        "route": "disable",
+        "alternative": "pingferry"
+      }
+    },
+    {
+      "name": "internal high volume, changing IP: HVE",
+      "address": "plc-line2@acme.com",
+      "subjects": [
+        {
+          "pattern": "Störung Linie # Pumpe #",
+          "count": 4500
+        }
+      ],
+      "auth": "basic",
+      "messages": 4500,
+      "perDay": 150,
+      "scope": "internal",
+      "staticIp": "no",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": "siemens-simatic",
+        "route": "pingferry",
+        "alternative": "hve"
+      }
+    },
+    {
+      "name": "report script",
+      "address": "reports@acme.com",
+      "subjects": [
+        {
+          "pattern": "Daily report sales ##.##.####",
+          "count": 30
+        }
+      ],
+      "auth": "basic",
+      "messages": 30,
+      "perDay": 1,
+      "scope": "external",
+      "staticIp": "likely",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": "app-or-script",
+        "status": "app",
+        "route": "pingferry",
+        "alternative": "graph-code"
+      }
+    },
+    {
+      "name": "Down matches a word, not Shutdown",
+      "address": "x@acme.com",
+      "subjects": [
+        {
+          "pattern": "Shutdown complete",
+          "count": 10
+        }
+      ],
+      "auth": "basic",
+      "messages": 10,
+      "perDay": 1,
+      "scope": "external",
+      "staticIp": "no",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": null,
+        "status": "unknown",
+        "route": "pingferry",
+        "identify": true
+      }
+    },
+    {
+      "name": "PRTG by subject",
+      "address": "x@acme.com",
+      "subjects": [
+        {
+          "pattern": "[PRTG Network Monitor] Sensor Down",
+          "count": 10
+        }
+      ],
+      "auth": "basic",
+      "messages": 10,
+      "perDay": 1,
+      "scope": "external",
+      "staticIp": "no",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": "paessler-prtg",
+        "confidence": "medium",
+        "route": "pingferry"
+      }
+    },
+    {
+      "name": "maker mail service",
+      "address": "fortigate@acme.com",
+      "subjects": [],
+      "auth": "basic",
+      "messages": 10,
+      "perDay": 1,
+      "scope": "external",
+      "staticIp": "no",
+      "allowed": true,
+      "usage": true,
+      "expect": {
+        "id": "fortinet-fortigate",
+        "status": "oem-relay",
+        "route": "pingferry",
+        "alternative": "oem-relay"
+      }
+    }
+  ],
+  "groups": {
+    "pingferry": "pingferry",
+    "connector": "update",
+    "hve": "update",
+    "update": "update",
+    "update-check": "update",
+    "graph-code": "update",
+    "client": "update",
+    "oem-relay": "update",
+    "not-focus": "update",
+    "disable": "cleanup",
+    "ok-oauth": "done"
+  }
+}
