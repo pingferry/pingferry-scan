@@ -12,7 +12,9 @@ It is read-only, runs in your own admin session, and sends nothing anywhere.
 
 ## Two ways to run it
 
-**1. No install: the CSV check.** In the Exchange admin center, open Reports > Mail flow > SMTP AUTH clients report and export it. Drop the CSV on the [readiness check page](web/readiness-csv.html) (also at [pingferry.com/scan](https://pingferry.com/scan/)). The page runs in your browser and never uploads the file: its Content Security Policy blocks every network request. Less detail than the script: no subjects, no IPs.
+**1. No install: the CSV check.** In the Exchange admin center, open Reports > Mail flow > SMTP AUTH clients report and export it as CSV. Open [pingferry.com/scan](https://pingferry.com/scan/) and drop the file on the page. The page runs in your browser and never uploads the file: its Content Security Policy blocks every network request. Less detail than the script: no subjects, no IPs.
+
+Prefer not to use our website? Download this repository (Code > Download ZIP), unzip it and double-click `web/readiness-csv.html`. It opens in your browser from your own disk and works the same way, offline.
 
 **2. The script**, in your own PowerShell session (Windows PowerShell 5.1, or PowerShell 7 on Windows, macOS or Linux):
 
