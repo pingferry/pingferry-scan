@@ -78,6 +78,10 @@ node --test tests/scan.test.mjs        # browser code: the same shared cases, CS
 
 `tests/cases.json` holds cases both halves must answer the same way. `tests/fixtures/acme-raw.json` is a made-up tenant (`python3 tests/make_fixture.py` rebuilds it). Both suites run on every push.
 
+## Setup script
+
+The [`setup/`](setup/) folder holds `Connect-PingferryM365.ps1`, the script that connects a tenant to pingferry (step 5 of the [setup guide](https://pingferry.com/docs/m365-setup/)). It is not part of the scan, and unlike the scan it changes Exchange settings: it allows pingferry to send from one mailbox only. See [setup/README.md](setup/README.md).
+
 ## Feedback and security
 
 Wrong device name or wrong advice for a device? Open an issue. Found a security problem? See [SECURITY.md](SECURITY.md).
